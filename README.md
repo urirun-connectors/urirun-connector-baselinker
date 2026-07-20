@@ -1,4 +1,4 @@
-# urirun-connector-baselinker
+﻿# urirun-connector-baselinker
 
 BaseLinker connector for quick marketplace operations pilots in `urirun`.
 
@@ -14,7 +14,7 @@ It exposes BaseLinker order and inventory operations as auditable URI routes:
 | `baselinker://host/inventory/command/prices-update` | command | Plan or apply price updates. Dry-run by default. |
 | `baselinker://host/api/query/request` | query | Call an allowlisted read-only BaseLinker API method. |
 
-## Why this connector
+## Business case`n`nSee `docs/BUSINESS_CASE.md` for the business and technical justification used before further connector development.`n`n## Why this connector
 
 BaseLinker publishes a JSON API for information exchange with external systems. Requests are sent as POST calls to `https://api.baselinker.com/connector.php`, with `method` and JSON `parameters`; the recommended authentication mechanism is the `X-BLToken` header. BaseLinker documents a 100 requests/minute API limit.
 
@@ -70,3 +70,4 @@ python -m pip install -e .[test]
 python -m pytest -q
 urirun-connector-baselinker manifest
 ```
+
