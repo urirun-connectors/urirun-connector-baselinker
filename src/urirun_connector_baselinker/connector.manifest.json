@@ -1,0 +1,39 @@
+{
+  "id": "baselinker",
+  "name": "BaseLinker",
+  "status": "available",
+  "version": "0.1.0",
+  "category": "Marketplace operations",
+  "summary": "Read orders and inventory, then dry-run or apply BaseLinker stock and price updates through auditable urirun URI routes.",
+  "description": "BaseLinker is a marketplace operations hub. This connector targets quick commercial pilots around order download, inventory stock checks and controlled stock or price synchronization. Mutating routes are dry-run by default and require both apply=true and BASELINKER_APPLY=1 plus AUTONOMY_MUTATIONS_ENABLED=1.",
+  "requires": [
+    "python>=3.10",
+    "BaseLinker API token in BASELINKER_API_TOKEN or BASELINKER_API_TOKEN_FILE"
+  ],
+  "authConformance": {
+    "schema": "subactor.connector-auth-status/v1",
+    "statusRoute": "baselinker://host/doctor/query/report",
+    "secretValueVisible": false
+  },
+  "routes": [
+    "baselinker://host/doctor/query/report",
+    "baselinker://host/orders/query/list",
+    "baselinker://host/inventory/query/products",
+    "baselinker://host/inventory/query/stock",
+    "baselinker://host/inventory/command/stock-update",
+    "baselinker://host/inventory/command/prices-update",
+    "baselinker://host/api/query/request"
+  ],
+  "uriSchemes": ["baselinker"],
+  "adapterKinds": ["http-api"],
+  "keywords": ["baselinker", "marketplace", "orders", "inventory", "stock", "prices", "erp", "wms"],
+  "publisher": {
+    "name": "if-uri",
+    "url": "https://ifuri.com",
+    "github": "https://github.com/urirun-connectors"
+  },
+  "repository": "https://github.com/urirun-connectors/urirun-connector-baselinker",
+  "docsUrl": "https://github.com/urirun-connectors/urirun-connector-baselinker",
+  "mcp": true,
+  "a2a": true
+}
