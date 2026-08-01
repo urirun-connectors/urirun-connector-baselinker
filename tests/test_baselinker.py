@@ -125,6 +125,15 @@ def test_bindings_and_manifest_are_serializable():
     assert "baselinker://host/orders/query/list" in manifest["routes"]
 
 
+def test_token_resolves_only_a_reference(monkeypatch):
+    monkeypatch.setenv("BASELINKER_API_TOKEN", "1-234567890abc")
+    monkeypatch.setenv("BASELINKER_API_TOKEN_REF", "getv://BASELINKER_API_TOKEN")
+    assert core._secret("BASELINKER_API_TOKEN") == "1-234567890abc"
+    monkeypatch.setenv("BASELINKER_API_TOKEN_REF", "literal-token")
+    with pytest.raises(core.BaseLinkerError, match="baselinker_token_ref_invalid"):
+        core._secret("BASELINKER_API_TOKEN")
+
+
 def test_runtime_executes_doctor_from_compiled_registry(monkeypatch):
     monkeypatch.setenv("BASELINKER_API_TOKEN", "1-234567890abc")
     registry = urirun.compile_registry(json.loads(json.dumps(core.urirun_bindings())))

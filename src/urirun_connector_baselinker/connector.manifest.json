@@ -25,7 +25,7 @@
     "baselinker://host/api/query/request"
   ],
   "uriSchemes": ["baselinker"],
-  "adapterKinds": ["http-api"],
+  "adapterKinds": ["local-function"],
   "keywords": ["baselinker", "marketplace", "orders", "inventory", "stock", "prices", "erp", "wms"],
   "publisher": {
     "name": "if-uri",

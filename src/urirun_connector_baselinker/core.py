@@ -7,7 +7,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from pathlib import Path
 from typing import Any
 
 import urirun
@@ -39,6 +38,7 @@ MUTATION_METHODS = {
     "setOrderProductFields",
     "setOrderStatus",
 }
+_TOKEN_REF = "getv://BASELINKER_API_TOKEN"
 
 BL = _urirun_compat.connector(CONNECTOR_ID, scheme="baselinker")
 
@@ -51,10 +51,18 @@ class BaseLinkerError(RuntimeError):
 
 
 def _secret(name: str) -> str:
-    file_name = os.getenv(f"{name}_FILE", "").strip()
-    if file_name:
-        return Path(file_name).read_text(encoding="utf-8").strip()
-    return os.getenv(name, "").strip()
+    reference = os.getenv(f"{name}_REF", _TOKEN_REF).strip()
+    if not reference.startswith(("getv://", "secret://", "{getv:", "{secret:")):
+        raise BaseLinkerError("baselinker_token_ref_invalid")
+    try:
+        return urirun.resolve_secret(
+            reference,
+            secret_allow=os.getenv("URIRUN_SECRET_ALLOW", _TOKEN_REF),
+        )
+    except KeyError:
+        return ""
+    except PermissionError as error:
+        raise BaseLinkerError("baselinker_token_ref_denied") from error
 
 
 def _token() -> str:
