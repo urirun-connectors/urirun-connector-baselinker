@@ -1,0 +1,98 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "read"
+      ],
+      "id": "baselinker://host/api/query/request",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/api/query/request"
+    },
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "read"
+      ],
+      "id": "baselinker://host/doctor/query/report",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "write"
+      ],
+      "id": "baselinker://host/inventory/command/prices-update",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/inventory/command/prices-update"
+    },
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "write"
+      ],
+      "id": "baselinker://host/inventory/command/stock-update",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/inventory/command/stock-update"
+    },
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "read"
+      ],
+      "id": "baselinker://host/inventory/query/products",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/inventory/query/products"
+    },
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "read"
+      ],
+      "id": "baselinker://host/inventory/query/stock",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/inventory/query/stock"
+    },
+    {
+      "content_sha256": "sha256:3dc7e51a754158ed648d929983ab12382f546fd8b724708e0c578031e1b63a46",
+      "effects": [
+        "read"
+      ],
+      "id": "baselinker://host/orders/query/list",
+      "scheme": "baselinker",
+      "source_id": "CONNECTOR_MANIFEST",
+      "source_kind": "connector",
+      "source_path": "src/urirun_connector_baselinker/connector.manifest.json",
+      "uri": "baselinker://host/orders/query/list"
+    }
+  ],
+  "entry_count": 7,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "CONNECTOR_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "src/urirun_connector_baselinker/connector.registry.policy",
+  "spec_sha256": "sha256:9f270e1971fd2362764a12c1ad29203270b9860a5663c2737226305585379cb7",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
